@@ -63,6 +63,13 @@
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
     },
+    "fetching-work-item": {
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "1581826d891302261fc681e0b061e2e8d06c592703736474574a74fc436e652a",
+      "skillPath": "skills/fetching-work-item/SKILL.md",
+      "source": "b-mendoza/agent-skills",
+      "sourceType": "github"
+    },
     "generate-flow-diagram": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "393a66b965f0bbe11207669d9614f041288e858e165d40b984459e6e9842a3bb",
