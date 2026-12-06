@@ -11,7 +11,6 @@
 - [`.agents/skills/`](.agents/skills/) contains pinned skill packages for OpenCode discovery. Some come from this repository, and some come from other repositories.
 - [`.claude/skills/`](.claude/skills/) mirrors the pinned skill packages for Claude Code discovery.
 - [`skills-lock.json`](skills-lock.json) records the pinned skill set used for installed skill packages.
-- [`opencode.jsonc`](opencode.jsonc) stores OpenCode configuration. It currently enables the Context7 MCP server.
 
 ## First-party skills
 
