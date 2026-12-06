@@ -100,7 +100,7 @@ For a design decision, do these steps in order.
 
 - Use `delegate_task` only for `gemini-4-neon` child tasks, web reads, and adjudication. The provider is `antigravity` for `gemini-4-neon`, `codex` for the Codex harness, and `grok` for the Grok harness.
 - Use `orchestrator_capabilities` to make sure that the provider offers the model.
-- Set the effort level in `target.options`. The option is `thought_level` for Antigravity and `reasoningEffort` for the Codex and Grok harnesses. Antigravity rejects `reasoningEffort`, so do not set it there.
+- Set the effort level in `target.options`. The option is `thought_level` for Antigravity, `reasoningEffort` for the Codex harness, and `reasoning_effort` for the Grok harness. Antigravity rejects `reasoningEffort`, so do not set it there.
 
 ## Open when relevant
 
