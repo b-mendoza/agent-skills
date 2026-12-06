@@ -147,14 +147,6 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
-    "unslop": {
-      "commit": "99559f2f52047978602ef365589275831e76af07",
-      "computedHash": "41e6144b38608880c06090a10f0d6ed922d670d5f7661df40af75f2e39628fc4",
-      "ref": "99559f2f52047978602ef365589275831e76af07",
-      "skillPath": "pstack/skills/unslop/SKILL.md",
-      "source": "cursor/plugins",
-      "sourceType": "github"
-    },
     "validate-implementation-plan": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "3a99327e270da924c05f75e2951f2457619ec0c51af8030bebe9c1fd942d8f68",
