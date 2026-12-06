@@ -112,6 +112,13 @@
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
     },
+    "planning-task-execution": {
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "1b0a071bf0144020cebeb435e9b264d04e15a183c9a2f622e9f6bd38b080b2b2",
+      "skillPath": "skills/planning-task-execution/SKILL.md",
+      "source": "b-mendoza/agent-skills",
+      "sourceType": "github"
+    },
     "pr-creator": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "de75042b1e1b52fb7c1399a5d2d93013cb726b3858f7449c1b428650998d90f8",
