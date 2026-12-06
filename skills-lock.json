@@ -119,13 +119,6 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
-    "responding-to-pr-review-comments": {
-      "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
-      "computedHash": "048d2c6edbf40b79cab814f771abf65aff3625821bf8accde25dcf90bd34d20c",
-      "skillPath": "skills/responding-to-pr-review-comments/SKILL.md",
-      "source": "b-mendoza/agent-skills",
-      "sourceType": "github"
-    },
     "review-pull-request": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "85206afbb277f77655e03daa81f2d907948a09dc537ec31bb5864dbe9c5ad31f",
