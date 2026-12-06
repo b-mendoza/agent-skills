@@ -155,8 +155,8 @@
       "sourceType": "github"
     },
     "refactoring-code": {
-      "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
-      "computedHash": "458b83db5ae5ea2d3ec10486af2e091993f1821ce3a1654547f69bae7045d6af",
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "55668768527fb92e135c4d62805579f6756225aa8f2217b687877e982bdd212c",
       "skillPath": "skills/refactoring-code/SKILL.md",
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
