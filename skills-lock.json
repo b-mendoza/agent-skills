@@ -15,8 +15,8 @@
       "sourceType": "github"
     },
     "committing-scoped-changes": {
-      "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
-      "computedHash": "89c48118ce0273aa764cb0a3fc715b68bb52b5779971966bae033adbba58373f",
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "1a8ba63fbc5f4e4d676e7e3fb0401d1b708f4065991f76c733080f1564c1e99b",
       "skillPath": "skills/committing-scoped-changes/SKILL.md",
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
