@@ -176,8 +176,8 @@
       "sourceType": "github"
     },
     "review-pull-request": {
-      "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
-      "computedHash": "85206afbb277f77655e03daa81f2d907948a09dc537ec31bb5864dbe9c5ad31f",
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "2cc1a377984fe76e9606976bdf1caa5a7271798a3a2373f2d75b5c81b71a07c4",
       "skillPath": "skills/review-pull-request/SKILL.md",
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
