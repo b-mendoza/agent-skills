@@ -70,6 +70,13 @@
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
     },
+    "finishing-a-development-branch": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
+      "skillPath": "skills/finishing-a-development-branch/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "generate-flow-diagram": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "393a66b965f0bbe11207669d9614f041288e858e165d40b984459e6e9842a3bb",
