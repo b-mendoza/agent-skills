@@ -28,6 +28,13 @@
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
     },
+    "creating-work-item-children": {
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "9b53f6878b2bb4886a183e7276ce4a4ce86a7c523cfbf7861082372985236228",
+      "skillPath": "skills/creating-work-item-children/SKILL.md",
+      "source": "b-mendoza/agent-skills",
+      "sourceType": "github"
+    },
     "diagnosing-root-causes": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "06c6947fb129d75f6aad0973cbf8192bb88cdc781f519b1e5bf2c1a9b493b123",
