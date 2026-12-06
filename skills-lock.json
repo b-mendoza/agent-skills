@@ -218,8 +218,8 @@
       "sourceType": "github"
     },
     "validate-implementation-plan": {
-      "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
-      "computedHash": "3a99327e270da924c05f75e2951f2457619ec0c51af8030bebe9c1fd942d8f68",
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "b384811776d8ae57b03db4afc0309c2eeee322c16d3bebb307218e3293ebe51e",
       "skillPath": "skills/validate-implementation-plan/SKILL.md",
       "source": "b-mendoza/agent-skills",
       "sourceType": "github"
