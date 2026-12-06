@@ -210,6 +210,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "using-git-worktrees": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
+      "skillPath": "skills/using-git-worktrees/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "validate-implementation-plan": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "3a99327e270da924c05f75e2951f2457619ec0c51af8030bebe9c1fd942d8f68",
