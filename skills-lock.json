@@ -56,6 +56,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "executing-work-item-task": {
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "30cec2f40350f299f00172aae23a79d7aa97be63939d031b09f6097e6b7e25f6",
+      "skillPath": "skills/executing-work-item-task/SKILL.md",
+      "source": "b-mendoza/agent-skills",
+      "sourceType": "github"
+    },
     "generate-flow-diagram": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "393a66b965f0bbe11207669d9614f041288e858e165d40b984459e6e9842a3bb",
