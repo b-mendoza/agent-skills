@@ -98,6 +98,13 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "orchestrating-workflow": {
+      "commit": "aa56bbfbc476c4e5c22c8df67bcc703979a664dd",
+      "computedHash": "1ff01ec38834927d45e36903214f0ff2b109d65f168a3f8695fe88418a21e556",
+      "skillPath": "skills/orchestrating-workflow/SKILL.md",
+      "source": "b-mendoza/agent-skills",
+      "sourceType": "github"
+    },
     "planning-codebase-restructuring": {
       "commit": "a8d52d220125e7a6c0d5c74f6dbd4930b6e619c1",
       "computedHash": "a7c7da5959df67f407d344ba1145d8bd8f6572e8c250ca0c8dedbd93364bcf4b",
