@@ -7,13 +7,6 @@
       "source": "sickn33/agentic-awesome-skills",
       "sourceType": "github"
     },
-    "clean-code": {
-      "commit": "a99b3d3bb6db184e75020f26714bce1951629356",
-      "computedHash": "12447e66c9334fa608ab29b45ea8076770590d1ccbf2ee705c24cdf24496643d",
-      "skillPath": "skills/clean-code/SKILL.md",
-      "source": "sickn33/agentic-awesome-skills",
-      "sourceType": "github"
-    },
     "code-review-excellence": {
       "commit": "1eecf4b58eb380ff7ddc258a11c6586381d67b95",
       "computedHash": "1cc17f0cc82c1bcf1282b7a2de968ed9509f93c78f01fe511b2b4a36a79ffa08",
