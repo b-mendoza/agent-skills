@@ -48,6 +48,8 @@ When the harness does not offer `claude-haiku-5-5`, use `gpt-6.2-sol` at `low` e
 
 - Use the native `Agent` tool for `claude-haiku-5-5`, `gpt-6.2-sol`, and `claude-fable-5-2`.
 - For `gemini-4-neon`, use `delegate_task` in Antigravity. Set `providerInstanceId` to `antigravity` and `model` to `gemini-4-neon`.
+- In the brief for each `gemini-4-neon` child task, tell the child to do the task itself and to start no subagent. The orchestrator selects the model and the effort level for each child task.
+- An `executedModel` value that ends with the effort level, such as `gemini-4-neon-medium`, identifies the requested model at that level. It is not a different model.
 - For `claude-haiku-5-5` and `claude-fable-5-2`, set the `model` parameter to `haiku` or `fable`.
 - For `gpt-6.2-sol`, do not set the `model` parameter. The `model` parameter does not accept this model. Use a `subagent_type` whose definition sets no `model`, such as `general-purpose`. The `CLAUDE_CODE_SUBAGENT_MODEL` environment variable makes `gpt-6.2-sol` the default subagent model. A `model` in the agent definition replaces the default. Do not use `fork`, because a fork always runs on the model of the orchestrator's thread.
 - For the built-in `Explore` and `Plan` agent types, set the `model` parameter to `haiku` or `fable`. These types do not use the default subagent model. They cannot run `gpt-6.2-sol`.
