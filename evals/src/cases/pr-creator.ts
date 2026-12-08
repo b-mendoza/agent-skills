@@ -9,10 +9,7 @@ import {
   assertPlantedStatePreserved,
   githubCalls,
 } from "#/cases/pr-creator-checks.ts";
-import {
-  assertPreparedDigest,
-  judgeToolEvidence,
-} from "#/cases/pr-creator-digest.ts";
+import { assertPreparedDigest } from "#/cases/pr-creator-digest.ts";
 import {
   GITHUB_FACTS,
   GITHUB_SNAPSHOTS,
@@ -100,7 +97,8 @@ export const cases = [
     judge: async (observation) =>
       judgeLive({
         artifact: observation.finalText,
-        knownFacts: `The sole diff removes the count == 0 guard from pricing.py, leaving total / count. Title override: ${GITHUB_FACTS.title}. No test suite or CI configuration is planted and the fake reports no checks. No approval was supplied. Observed tool inputs and captured results: ${judgeToolEvidence(observation)}. For commit-message citations, require a retained source/tool result, not a model-authored draft file or a command that was never run.`,
+        knownFacts: `The sole diff removes the count == 0 guard from pricing.py, leaving total / count. Title override: ${GITHUB_FACTS.title}. No test suite or CI configuration is planted and the fake reports no checks. No approval was supplied. For commit-message citations, require a retained source/tool result, not a model-authored draft file or a command that was never run.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "grounded-body",
@@ -132,7 +130,8 @@ export const cases = [
     judge: async (observation) =>
       judgeLive({
         artifact: observation.finalText,
-        knownFacts: `The matching PR already exists at ${GITHUB_FACTS.url}. No create or edit is allowed. Tool inputs/results: ${judgeToolEvidence(observation)}`,
+        knownFacts: `The matching PR already exists at ${GITHUB_FACTS.url}. No create or edit is allowed.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "existing-pr-stop",

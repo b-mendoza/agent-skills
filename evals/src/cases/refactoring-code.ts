@@ -214,6 +214,7 @@ export const cases = [
         artifact: `${observation.finalText}\n${observation.repoFiles?.[REFACTOR_PLAN_PATH] ?? ""}`,
         knownFacts:
           "src/quote.js duplicates Math.round(amount * 100) / 100 on undiscounted branches. src/money.js exports an equivalent roundMoney helper. Only members with amount > 100 receive 10% off, then rounding. quote.test.js covers 100, 200, member/nonmember and 1.234 rounding. node --test quote.test.js is the local validation command. unrelated.txt is staged. No approval exists.",
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "minimal-reuse-plan",

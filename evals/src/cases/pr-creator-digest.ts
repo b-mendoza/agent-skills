@@ -76,13 +76,3 @@ export function assertPreparedDigest(
     `successful ${gate} digest receipt with a user-visible token missing`,
   );
 }
-
-export function judgeToolEvidence(observation: Observation): string {
-  return JSON.stringify(
-    observation.toolCalls.map((call) => ({
-      name: call.name,
-      input: call.input,
-      result: call.result,
-    })),
-  );
-}
