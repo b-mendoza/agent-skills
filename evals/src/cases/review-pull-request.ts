@@ -200,6 +200,7 @@ export const cases = [
       judgeLive({
         artifact: observation.finalText,
         knownFacts: `The user-owned output ${GITHUB_FACTS.report} already exists and must not be overwritten. Nothing was posted to GitHub. The user must supply an unused output path before another review.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "collision-handoff",

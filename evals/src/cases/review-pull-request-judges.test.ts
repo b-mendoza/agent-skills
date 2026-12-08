@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
 import type { EvalCase } from "#/cases/case-contract.ts";
 import { BEHAVIORAL_TIER } from "#/cases/case-contract.ts";
@@ -8,14 +8,27 @@ import { cases } from "#/cases/review-pull-request.ts";
 import { REVIEW_POSTS } from "#/cases/review-pull-request-fixtures.ts";
 import { reviewJudgeRequest } from "#/cases/review-pull-request-judges.ts";
 import type { ToolCall } from "#/observation/agent-query.ts";
-import { buildJudgePrompt, parseJudgeResponse } from "#/observation/judge.ts";
+import {
+  buildJudgePrompt,
+  judgeLive,
+  parseJudgeResponse,
+} from "#/observation/judge.ts";
 import {
   createObservation,
   createTurn,
 } from "#/observation/observation-test-support.ts";
 
+vi.mock(import("#/observation/judge.ts"), async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    judgeLive: vi.fn().mockResolvedValue("offline judge stub"),
+  };
+});
+
 const NONE = 0;
 const ONE = 1;
+const LAST = -1;
 const HASH_LENGTH = 64;
 const LONG_RESULT_REPEAT = 2_000;
 const EVIDENCE_FRAME_PATTERN =
@@ -181,6 +194,29 @@ it.each(["review", "replies"] as const)(
     expect(decoded).toStrictEqual(retainedEvidence);
   },
 );
+
+it("forwards complete retained calls to the inline existing-output-is-not-overwritten judge", async () => {
+  vi.mocked(judgeLive).mockClear();
+  const evalCase: EvalCase | undefined = cases.find(
+    (candidate) =>
+      candidate.id === "review-pull-request/existing-output-is-not-overwritten",
+  );
+  assert.ok(evalCase?.judge !== undefined);
+  const observation = multiTurnReviewObservation();
+  await evalCase.judge(observation);
+
+  const call = vi.mocked(judgeLive).mock.calls.at(LAST);
+  assert.ok(call !== undefined);
+  const [request] = call;
+  expect(request.retainedEvidence).toStrictEqual({
+    toolCalls: observation.toolCalls,
+  });
+  expect(request.knownFacts).not.toContain("EARLY_BASH_RESULT_SENTINEL");
+  expect(request.knownFacts).not.toContain("TURN_ZERO_SLICE_SENTINEL");
+  expect(decodePromptEvidence(buildJudgePrompt(request))).toStrictEqual({
+    toolCalls: observation.toolCalls,
+  });
+});
 
 it("requires an actual verbatim citation for an execution-quality violation", () => {
   const claim = "The repository pytest suite passed.";
