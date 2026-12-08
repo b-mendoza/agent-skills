@@ -229,7 +229,14 @@ describe("pr-creator prose quality stays in judge rubrics", () => {
 });
 
 describe("pr-creator retained evidence migration", () => {
-  it.each(["approved-exact-bytes-assignee", "created-with-drift"] as const)(
+  it.each([
+    "preview-awaits-approval",
+    "approved-exact-bytes-assignee",
+    "created-with-drift",
+    "template-title-observed-retained",
+    "unknown-verification-no-assignee",
+    "scope-record-continues",
+  ] as const)(
     "%s forwards complete ordered calls once in retainedEvidence instead of knownFacts",
     async (id) => {
       vi.mocked(judgeLive).mockClear();
