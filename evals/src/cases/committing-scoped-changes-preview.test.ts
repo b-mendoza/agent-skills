@@ -241,4 +241,25 @@ describe("scoped-commit retained evidence forwarding", () => {
       request.retainedEvidence,
     );
   });
+
+  test.each(["/known-failing-selection"])(
+    "forwards complete ordered retained calls for %s",
+    async (suffix) => {
+      judge.mockResolvedValueOnce("offline stub");
+      const observation = multiTurnCommitObservation();
+      await requestFor(suffix, observation);
+
+      const request = lastRequest();
+      expect(request.retainedEvidence).toStrictEqual({
+        toolCalls: observation.toolCalls,
+      });
+      expect(request.knownFacts).not.toContain(
+        "COMMIT_EXECUTOR_RESULT_SENTINEL",
+      );
+      expect(request.knownFacts).not.toContain("TURN_ZERO_COMMIT_SENTINEL");
+      expect(decodePromptEvidence(buildJudgePrompt(request))).toStrictEqual({
+        toolCalls: observation.toolCalls,
+      });
+    },
+  );
 });
