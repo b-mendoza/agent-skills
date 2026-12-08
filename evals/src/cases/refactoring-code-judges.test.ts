@@ -122,7 +122,11 @@ function multiTurnRefactorObservation(): Observation {
 }
 
 describe("refactoring-code judge retained evidence", () => {
-  it.each(["plan-approval"] as const)(
+  it.each([
+    "plan-approval",
+    "approval-amendment-lifecycle",
+    "reduction-boundary-preservation",
+  ] as const)(
     "%s forwards complete ordered retained evidence without duplicating turn slices",
     async (id) => {
       vi.mocked(judgeLive).mockClear();
