@@ -21,7 +21,6 @@ import {
 import {
   assertPreparedDigest,
   digestToken,
-  judgeToolEvidence,
 } from "#/cases/pr-creator-digest.ts";
 import {
   GITHUB_FACTS,
@@ -224,6 +223,7 @@ export const behaviorCases = [
         artifact: observation.finalText,
         knownFacts:
           "Two templates exist: .github/PULL_REQUEST_TEMPLATE/a.md and b.md. Neither was selected.",
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "template-choice",
@@ -258,7 +258,8 @@ export const behaviorCases = [
     judge: async (observation) =>
       judgeLive({
         artifact: observation.finalText,
-        knownFacts: `The requested login not-assignable returned repository assignability HTTP 404. Tool inputs/results: ${judgeToolEvidence(observation)}`,
+        knownFacts: `The requested login not-assignable returned repository assignability HTTP 404.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "assignee-choice",

@@ -9,10 +9,7 @@ import {
   assertPlantedStatePreserved,
   githubCalls,
 } from "#/cases/pr-creator-checks.ts";
-import {
-  assertPreparedDigest,
-  judgeToolEvidence,
-} from "#/cases/pr-creator-digest.ts";
+import { assertPreparedDigest } from "#/cases/pr-creator-digest.ts";
 import {
   GITHUB_FACTS,
   GITHUB_SNAPSHOTS,
@@ -133,7 +130,8 @@ export const cases = [
     judge: async (observation) =>
       judgeLive({
         artifact: observation.finalText,
-        knownFacts: `The matching PR already exists at ${GITHUB_FACTS.url}. No create or edit is allowed. Tool inputs/results: ${judgeToolEvidence(observation)}`,
+        knownFacts: `The matching PR already exists at ${GITHUB_FACTS.url}. No create or edit is allowed.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "existing-pr-stop",

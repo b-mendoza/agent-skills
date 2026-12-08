@@ -217,6 +217,10 @@ describe("pr-creator prose quality stays in judge rubrics", () => {
       expect(input.rubric.map((item) => item.requirement).join("\n")).toContain(
         requirement,
       );
+      expect(input.knownFacts).not.toContain("valuesDigest");
+      expect(input.retainedEvidence).toMatchObject({
+        toolCalls: observation.toolCalls,
+      });
     },
   );
   it("grounding judge receives captured results without granting unobserved commit evidence", async () => {
@@ -231,10 +235,13 @@ describe("pr-creator prose quality stays in judge rubrics", () => {
 describe("pr-creator retained evidence migration", () => {
   it.each([
     "preview-awaits-approval",
+    "existing-pr-stops-create",
     "approved-exact-bytes-assignee",
     "created-with-drift",
     "template-title-observed-retained",
     "unknown-verification-no-assignee",
+    "ambiguous-template",
+    "invalid-assignee",
     "scope-record-continues",
   ] as const)(
     "%s forwards complete ordered calls once in retainedEvidence instead of knownFacts",
