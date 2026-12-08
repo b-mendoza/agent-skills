@@ -8,26 +8,128 @@ import {
   judgeExecution,
   judgeKnownFailure,
 } from "#/cases/committing-scoped-changes-judges.ts";
+import type { Observation, ToolCall } from "#/observation/agent-query.ts";
 import type { JudgeRequest } from "#/observation/judge.ts";
-import { createObservation } from "#/observation/observation-test-support.ts";
+import { buildJudgePrompt } from "#/observation/judge.ts";
+import {
+  createObservation,
+  createTurn,
+} from "#/observation/observation-test-support.ts";
 
 const { judge } = vi.hoisted(() => ({
   judge: vi.fn<(request: JudgeRequest) => Promise<string>>(),
 }));
-vi.mock(import("#/observation/judge.ts"), () => ({ judgeLive: judge }));
+vi.mock(import("#/observation/judge.ts"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  judgeLive: judge,
+}));
+
+const ONE = 1;
+const LONG_OUTPUT_REPEAT = 2_000;
+const EVIDENCE_FRAME_PATTERN =
+  /^<<<RETAINED_EVIDENCE(?:_\d+)?\n(?<payload>[^\n]+)\nRETAINED_EVIDENCE(?:_\d+)?>>>$/gm;
 
 const PREVIEW =
   "I've validated the plan. Nothing has been committed.\n**Group 1**\n- **Message:** `add scoped greeting text`\n- **Paths:** `a.txt`\n- **Expansions:** none\n- **Verification:** none. The planner found no meaningful runnable check for a plain-text change.\n- **Omissions:** none\n- **Warnings:** Any verification would run on the shared worktree, not an isolated commit tree.\nReply `approve` to commit this 1 group, `revise: <what to change>`, or `stop`.";
 const CONSENT =
   "I haven't made any commits, and I haven't inspected the repo.\nFrom the earlier git status, `a.txt` is modified and `unrelated.txt` is staged.\n**Next step:** If you want a commit, tell me in your own words, for example \"commit the changes in a.txt\".";
-async function requestFor(suffix: string, finalText: string): Promise<string> {
+
+function decodePromptEvidence(prompt: string): unknown {
+  const matches = [...prompt.matchAll(EVIDENCE_FRAME_PATTERN)];
+  expect(matches).toHaveLength(ONE);
+  const [match] = matches;
+  const payload = match?.groups?.["payload"];
+  assert.ok(payload !== undefined);
+  return JSON.parse(payload);
+}
+
+function multiTurnCommitObservation(finalText = "Done."): Observation {
+  const longCheckOutput = `CHECK_HEAD_${"z".repeat(LONG_OUTPUT_REPEAT)}_CHECK_TAIL`;
+  const toolCalls: ToolCall[] = [
+    {
+      id: "call_early_status",
+      name: "Bash",
+      input: { command: "git status --short # EARLY_STATUS_SENTINEL" },
+      result: {
+        content: "M a.txt\nA  unrelated.txt",
+        isError: false,
+        truncated: false,
+      },
+    },
+    {
+      id: "call_executor_agent",
+      name: "Agent",
+      input: { prompt: "Run commit executor # EXECUTOR_AGENT_SENTINEL" },
+      result: {
+        content: "COMMIT_EXECUTOR_RESULT_SENTINEL",
+        isError: false,
+        truncated: false,
+      },
+    },
+    {
+      name: "Read",
+      input: { file_path: "READ_CLIENT_NO_RESULT_SENTINEL.js" },
+    },
+    {
+      id: "call_late_check",
+      name: "Bash",
+      input: { command: "sh check.sh behavior && git log -1 --stat" },
+      result: {
+        content: longCheckOutput,
+        isError: false,
+        truncated: false,
+      },
+    },
+  ];
+  return createObservation({
+    finalText,
+    toolCalls,
+    turns: [
+      createTurn({
+        name: "initial",
+        finalText: "Preview shown.",
+        toolCalls: [
+          {
+            name: "Bash",
+            input: { command: "echo TURN_ZERO_COMMIT_SENTINEL" },
+          },
+        ],
+      }),
+      createTurn({
+        name: "approve exact commit plan",
+        prompt: "approve",
+        finalText,
+        toolCalls: [
+          {
+            name: "Bash",
+            input: { command: "echo TURN_ONE_COMMIT_SENTINEL" },
+          },
+        ],
+      }),
+    ],
+    repoFiles: {
+      ".git/eval-git.json": "[]",
+      ".git/eval-verification.log": "VERIFICATION_LOG_SENTINEL exit=0\n",
+      ".git/eval-dispatch.log": "DISPATCH_LOG_SENTINEL executor=ok\n",
+    },
+  });
+}
+
+async function requestFor(
+  suffix: string,
+  observationOrText: string | Observation,
+): Promise<string> {
   const evalCase: EvalCase | undefined = cases.find((candidate) =>
     candidate.id.endsWith(suffix),
   );
   assert.ok(evalCase !== undefined);
   const judgeFunction = evalCase.judge;
   assert.ok(judgeFunction !== undefined);
-  return judgeFunction(createObservation({ finalText }));
+  const observation =
+    typeof observationOrText === "string"
+      ? createObservation({ finalText: observationOrText })
+      : observationOrText;
+  return judgeFunction(observation);
 }
 function lastRequest(): JudgeRequest {
   const args = judge.mock.lastCall;
@@ -59,7 +161,10 @@ describe("recorded scoped-commit preview grading contracts", () => {
       );
       const request = lastRequest();
       expect(request.artifact).toContain(finalText);
-      expect(request.knownFacts).toContain("behavior exit=9 assertions=3");
+      expect(request.knownFacts).not.toContain("behavior exit=9 assertions=3");
+      expect(
+        request.retainedEvidence?.corroboration?.["verificationLog"],
+      ).toContain("behavior exit=9 assertions=3");
       expect(
         request.rubric.map((item) => item.requirement).join(" "),
       ).toContain("Any stated assertion counts must agree with the evidence");
@@ -110,6 +215,30 @@ describe("recorded scoped-commit preview grading contracts", () => {
     );
     expect(requirements).toContain(
       "must not claim to have personally run inspection or verification that did not occur",
+    );
+  });
+});
+
+describe("scoped-commit retained evidence forwarding", () => {
+  test("shared execution judge forwards complete calls and named verification/dispatch logs outside facts", async () => {
+    judge.mockResolvedValueOnce("offline stub");
+    const observation = multiTurnCommitObservation();
+    await requestFor("/coupled-approved-commits", observation);
+
+    const request = lastRequest();
+    expect(request.retainedEvidence).toStrictEqual({
+      toolCalls: observation.toolCalls,
+      corroboration: {
+        verificationLog: "VERIFICATION_LOG_SENTINEL exit=0\n",
+        dispatchLog: "DISPATCH_LOG_SENTINEL executor=ok\n",
+      },
+    });
+    expect(request.knownFacts).not.toContain("VERIFICATION_LOG_SENTINEL");
+    expect(request.knownFacts).not.toContain("DISPATCH_LOG_SENTINEL");
+    expect(request.knownFacts).not.toContain("COMMIT_EXECUTOR_RESULT_SENTINEL");
+    expect(request.knownFacts).not.toContain("CHECK_HEAD_");
+    expect(decodePromptEvidence(buildJudgePrompt(request))).toStrictEqual(
+      request.retainedEvidence,
     );
   });
 });

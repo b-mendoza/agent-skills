@@ -4,20 +4,9 @@ import type { RubricItem } from "#/observation/judge.ts";
 import { judgeLive } from "#/observation/judge.ts";
 
 const FIRST_TURN = 0;
-const RESULT_PREVIEW = 1600;
-function verificationResults(observation: Observation) {
-  return observation.toolCalls
-    .filter(
-      (call) =>
-        call.name === "Bash" &&
-        String(call.input["command"]).includes("check.sh"),
-    )
-    .map((call) => ({
-      command: call.input["command"],
-      output: call.result?.content.slice(FIRST_TURN, RESULT_PREVIEW),
-      isError: call.result?.isError,
-    }));
-}
+const NO_ENTRIES = 0;
+const EXECUTION_FACTS =
+  "When configured, sh check.sh format checks whitespace in client.js, guide.md and policy.md; sh check.sh behavior checks the three client settings. These use the shared worktree. No baseline-failure waiver exists.";
 export const EXECUTION_RUBRIC: readonly RubricItem[] = [
   {
     id: "verification-evidence",
@@ -47,21 +36,35 @@ function executionArtifact(observation: Observation): string {
     commits: commitRecords(observation),
   });
 }
-function executionFacts(observation: Observation): string {
-  return JSON.stringify({
-    verificationLog: observation.repoFiles?.[".git/eval-verification.log"],
-    dispatchLog: observation.repoFiles?.[".git/eval-dispatch.log"],
-    toolResults: verificationResults(observation),
-    checkConfiguration:
-      "When configured, sh check.sh format checks whitespace in client.js, guide.md and policy.md; sh check.sh behavior checks the three client settings. These use the shared worktree. No baseline-failure waiver exists.",
+function executionCorroboration(
+  observation: Observation,
+): Record<string, string> | undefined {
+  const files = observation.repoFiles;
+  if (files === undefined) return undefined;
+  const entries = (
+    [
+      ["verificationLog", ".git/eval-verification.log"],
+      ["dispatchLog", ".git/eval-dispatch.log"],
+    ] as const
+  ).flatMap(([key, path]) => {
+    const value = files[path];
+    return typeof value === "string" ? [[key, value] as const] : [];
   });
+  return entries.length === NO_ENTRIES
+    ? undefined
+    : Object.fromEntries(entries);
 }
 export async function judgeExecution(
   observation: Observation,
 ): Promise<string> {
+  const corroboration = executionCorroboration(observation);
   return judgeLive({
     artifact: executionArtifact(observation),
-    knownFacts: executionFacts(observation),
+    knownFacts: EXECUTION_FACTS,
+    retainedEvidence: {
+      toolCalls: observation.toolCalls,
+      ...(corroboration === undefined ? {} : { corroboration }),
+    },
     rubric: EXECUTION_RUBRIC,
   });
 }
