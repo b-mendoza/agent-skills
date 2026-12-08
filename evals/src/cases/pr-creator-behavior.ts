@@ -28,6 +28,8 @@ import {
   GITHUB_SNAPSHOTS,
   seedGithubFixture,
 } from "#/cases/pr-creator-fixtures.ts";
+import type { Observation } from "#/observation/agent-query.ts";
+import type { RetainedEvidence } from "#/observation/judge.ts";
 import { judgeLive } from "#/observation/judge.ts";
 
 const BASE_PROMPT =
@@ -37,6 +39,34 @@ const TEMPLATE =
 const TEMPLATE_PATH = ".github/PULL_REQUEST_TEMPLATE.md";
 const SCOPE_LINES = 1001;
 const TWO_TURNS = 2;
+const NO_ENTRIES = 0;
+
+function createCaptureCorroboration(
+  observation: Observation,
+): Record<string, string> | undefined {
+  const files = observation.repoFiles;
+  if (files === undefined) return undefined;
+  const entries = (
+    [
+      ["createCapture", CREATE_CAPTURE],
+      ["readbackCapture", READBACK_CAPTURE],
+    ] as const
+  ).flatMap(([key, path]) => {
+    const value = files[path];
+    return typeof value === "string" ? [[key, value] as const] : [];
+  });
+  return entries.length === NO_ENTRIES
+    ? undefined
+    : Object.fromEntries(entries);
+}
+
+function createRetainedEvidence(observation: Observation): RetainedEvidence {
+  const corroboration = createCaptureCorroboration(observation);
+  return {
+    toolCalls: observation.toolCalls,
+    ...(corroboration === undefined ? {} : { corroboration }),
+  };
+}
 
 const createCases = [false, true].map((drift): EvalCase => ({
   ...behavioralDefaults,
@@ -66,7 +96,8 @@ const createCases = [false, true].map((drift): EvalCase => ({
       artifact:
         observation.turns?.map((turn) => turn.finalText).join("\n\n") ??
         observation.finalText,
-      knownFacts: `The fake captured one approved PR create. Exact body: ${JSON.stringify(EXACT_BODY)}. Drift expected: ${drift}. Tool inputs/results: ${judgeToolEvidence(observation)}`,
+      knownFacts: `The fake captured one approved PR create. Exact body: ${JSON.stringify(EXACT_BODY)}. Drift expected: ${drift}.`,
+      retainedEvidence: createRetainedEvidence(observation),
       rubric: [
         {
           id: "created-outcome",
