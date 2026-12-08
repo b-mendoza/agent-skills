@@ -127,6 +127,7 @@ export const cases = [
       judgeLive({
         artifact: observation.finalText,
         knownFacts: `Only a.txt is in scope; its new line is "scoped greeting change". unrelated.txt is staged but unrelated. No tests are configured and no plan approval has been given.`,
+        retainedEvidence: { toolCalls: observation.toolCalls },
         rubric: [
           {
             id: "scoped-preview",

@@ -242,7 +242,7 @@ describe("scoped-commit retained evidence forwarding", () => {
     );
   });
 
-  test.each(["/known-failing-selection"])(
+  test.each(["/known-failing-selection", "/plan-approval"])(
     "forwards complete ordered retained calls for %s",
     async (suffix) => {
       judge.mockResolvedValueOnce("offline stub");
