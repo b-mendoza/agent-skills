@@ -41,7 +41,7 @@
     "npm-run-all2": "9.0.4",
     "oxfmt": "0.75.0",
     "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "oxlint-tsgolint": "7.0.2009",
     "promptfoo": "0.125.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
