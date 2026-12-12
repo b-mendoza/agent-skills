@@ -25,7 +25,7 @@
     "test:watch": "vitest watch"
   },
   "devDependencies": {
-    "@anthropic-ai/claude-agent-sdk": "0.3.316",
+    "@anthropic-ai/claude-agent-sdk": "0.3.340",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
     "@total-typescript/ts-reset": "0.6.1",
